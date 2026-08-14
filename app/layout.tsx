@@ -10,8 +10,8 @@ const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Nashra's Portfolio",
-  description: "Creative Developer Portfolio",
+  title: "OUR INDIA ",
+  description: "THE STRUGGLE OF FREEDOM",
 };
 
 export default async function RootLayout({

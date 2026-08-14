@@ -13,7 +13,6 @@ interface FreedomFighter {
 /* ============================================================
    DATA — FREEDOM FIGHTERS
 ============================================================ */
-
 const freedomFighters: FreedomFighter[] = [
   {
     name: "Mahatma Gandhi",
@@ -21,7 +20,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Leader · Non-Violence",
     struggle:
       "He turned resistance into a movement of ordinary people, using non-cooperation, civil disobedience and peaceful protest against colonial rule.",
-    image: "/heroes/mahatma-gandhi.png",
+    image: "/quotes/mahatama-gandhi.png",
   },
   {
     name: "Bhagat Singh",
@@ -29,7 +28,23 @@ const freedomFighters: FreedomFighter[] = [
     role: "Revolutionary",
     struggle:
       "A young revolutionary who gave his life to the cause of independence and became a lasting symbol of courage, sacrifice and resistance.",
-    image: "/heroes/bhagat-singh.png",
+    image: "/quotes/Bhagat.png",
+  },
+  {
+    name: "Sukhdev Thapar",
+    years: "1907 — 1931",
+    role: "Revolutionary",
+    struggle:
+      "Close comrade of Bhagat Singh in the Hindustan Socialist Republican Association, executed alongside him for the assassination of a British police officer.",
+    image: "/freedomfighters/sukhdev.png",
+  },
+  {
+    name: "Shivaram Rajguru",
+    years: "1908 — 1931",
+    role: "Revolutionary",
+    struggle:
+      "One of the three young revolutionaries hanged together in 1931, remembered for his role in the armed resistance against colonial rule.",
+    image: "/freedomfighters/shivaram.png",
   },
   {
     name: "Subhas Chandra Bose",
@@ -37,7 +52,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Leader · INA",
     struggle:
       "He believed freedom demanded determined action and organised the Indian National Army to fight colonial rule.",
-    image: "/heroes/subhas-chandra-bose.png",
+    image: "/quotes/Bose.png",
   },
   {
     name: "Rani Lakshmibai",
@@ -45,7 +60,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Queen of Jhansi",
     struggle:
       "She refused to surrender Jhansi and became one of the strongest symbols of resistance during the uprising of 1857.",
-    image: "/heroes/rani-lakshmibai.png",
+    image: "quotes/Lakshmibai.png",
   },
   {
     name: "Sardar Vallabhbhai Patel",
@@ -53,7 +68,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Nationalist Leader",
     struggle:
       "He played a major role in India's freedom movement and later helped bring hundreds of princely states into the independent Indian Union.",
-    image: "/heroes/sardar-vallabhbhai-patel.png",
+    image: "/quotes/vallabhbhai.png",
   },
   {
     name: "Jawaharlal Nehru",
@@ -61,7 +76,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Nationalist Leader",
     struggle:
       "He spent years in prison for his participation in the freedom movement and later became independent India's first Prime Minister.",
-    image: "/heroes/jawaharlal-nehru.png",
+    image: "/quotes/jawaharlal-nehru.png",
   },
   {
     name: "Chandrashekhar Azad",
@@ -69,7 +84,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Revolutionary",
     struggle:
       "He devoted himself to revolutionary resistance and became one of the most recognised young faces of India's struggle against British rule.",
-    image: "/heroes/chandrashekhar-azad.png",
+    image: "/quotes/chandra.png",
   },
   {
     name: "Sarojini Naidu",
@@ -77,7 +92,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Poet · Nationalist",
     struggle:
       "She used both her voice and political leadership to mobilise people and encourage women to become part of the national movement.",
-    image: "/heroes/sarojini-naidu.png",
+    image: "/quotes/sarojini.png",
   },
   {
     name: "Bal Gangadhar Tilak",
@@ -85,7 +100,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Nationalist Leader",
     struggle:
       "He turned the demand for self-rule into a powerful political force and helped spread nationalist ideas among ordinary Indians.",
-    image: "/heroes/bal-gangadhar-tilak.png",
+    image: "/freedomfighters/fighterbalgangadhar.png",
   },
   {
     name: "Matangini Hazra",
@@ -93,7 +108,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Quit India Movement",
     struggle:
       "An elderly participant in the Quit India Movement whose courage became a symbol of how ordinary people stood against colonial repression.",
-    image: "/heroes/matangini-hazra.png",
+    image: "/freedomfighters/fightermantagiri.png",
   },
   {
     name: "Mangal Pandey",
@@ -101,7 +116,31 @@ const freedomFighters: FreedomFighter[] = [
     role: "1857 Uprising",
     struggle:
       "Remembered as one of the early figures associated with the uprising of 1857 against British military and political control.",
-    image: "/heroes/mangal-pandey.png",
+    image: "/quotes/Mangal.png",
+  },
+  {
+    name: "Khudiram Bose",
+    years: "1889 — 1908",
+    role: "Revolutionary",
+    struggle:
+      "Executed at just 18, one of the youngest revolutionaries to be hanged by the British, remembered for his fearless defiance of colonial rule.",
+    image: "/freedomfighters/khudiram.png",
+  },
+  {
+    name: "Udham Singh",
+    years: "1899 — 1940",
+    role: "Revolutionary",
+    struggle:
+      "He carried the memory of the Jallianwala Bagh massacre for two decades before avenging it in London, becoming a lasting symbol of resolve.",
+    image: "/freedomfighters/udham.png",
+  },
+  {
+    name: "Vinayak Damodar Savarkar",
+    years: "1883 — 1966",
+    role: "Revolutionary · Writer",
+    struggle:
+      "A revolutionary thinker and writer imprisoned for over a decade in the Cellular Jail, Andaman, for advocating armed resistance to colonial rule.",
+    image: "/freedomfighters/savarkar.png",
   },
   {
     name: "Dadabhai Naoroji",
@@ -109,7 +148,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Political Thinker",
     struggle:
       "He used economic evidence to expose the exploitation of India under colonial rule and gave the national movement an important intellectual foundation.",
-    image: "/heroes/dadabhai-naoroji.png",
+    image: "/freedomfighters/fighterdadabhai.png",
   },
   {
     name: "Gopal Krishna Gokhale",
@@ -117,7 +156,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Political Leader",
     struggle:
       "He believed political freedom required education, reform and public participation, influencing a younger generation of nationalists.",
-    image: "/heroes/gopal-krishna-gokhale.png",
+    image: "/freedomfighters/fightergopal.png",
   },
   {
     name: "Lala Lajpat Rai",
@@ -125,7 +164,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Nationalist Leader",
     struggle:
       "He became one of the strongest nationalist voices of his generation and demanded greater political action against colonial rule.",
-    image: "/heroes/lala-lajpat-rai.png",
+    image: "/freedomfighters/fighterlalalajpat.png",
   },
   {
     name: "Bipin Chandra Pal",
@@ -133,7 +172,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Nationalist Leader",
     struggle:
       "He strongly supported Swadeshi, national education and political resistance during a more assertive phase of India's freedom movement.",
-    image: "/heroes/bipin-chandra-pal.png",
+    image: "/freedomfighters/fighterbipin.png",
   },
   {
     name: "Maulana Abul Kalam Azad",
@@ -141,7 +180,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Scholar · Nationalist",
     struggle:
       "A scholar, journalist and political leader who opposed colonial rule and strongly advocated unity during India's freedom struggle.",
-    image: "/heroes/maulana-abul-kalam-azad.png",
+    image: "/quotes/Maulana.png",
   },
   {
     name: "Annie Besant",
@@ -149,7 +188,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Home Rule Movement",
     struggle:
       "She became a powerful advocate of Home Rule and used writing, speeches and political organisation to demand self-government.",
-    image: "/heroes/annie-besant.png",
+    image: "/freedomfighters/fighterannie.png",
   },
   {
     name: "Khan Abdul Ghaffar Khan",
@@ -157,7 +196,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Frontier Gandhi",
     struggle:
       "He organised a powerful non-violent movement among the Pashtun people and demonstrated the strength of disciplined peaceful resistance.",
-    image: "/heroes/khan-abdul-ghaffar-khan.png",
+    image: "/freedomfighters/fighterabdulghaffar.png",
   },
   {
     name: "Aruna Asaf Ali",
@@ -165,7 +204,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Quit India Movement",
     struggle:
       "She became one of the recognisable faces of resistance during the Quit India Movement and continued political activity despite repression.",
-    image: "/heroes/aruna-asaf-ali.png",
+    image: "/freedomfighters/fighteraruna.png",
   },
   {
     name: "Usha Mehta",
@@ -173,7 +212,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Underground Radio",
     struggle:
       "She helped operate the secret Congress Radio, carrying news and messages when colonial censorship attempted to silence the movement.",
-    image: "/heroes/usha-mehta.png",
+    image: "/freedomfighters/fighterusha.png",
   },
   {
     name: "Ram Prasad Bismil",
@@ -181,7 +220,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Revolutionary",
     struggle:
       "Poet and revolutionary who believed independence demanded direct resistance and was prepared to sacrifice his life for that belief.",
-    image: "/heroes/ram-prasad-bismil.png",
+    image: "/freedomfighters/fighterbismil.jfif",
   },
   {
     name: "Ashfaqulla Khan",
@@ -189,7 +228,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Revolutionary",
     struggle:
       "He worked alongside revolutionary comrades and became a powerful symbol of friendship and unity across religious communities.",
-    image: "/heroes/ashfaqulla-khan.png",
+    image: "/freedomfighters/fighterashfaqulla.png",
   },
   {
     name: "Surya Sen",
@@ -197,7 +236,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Revolutionary",
     struggle:
       "Known as Masterda, he organised revolutionary resistance in Chittagong and became an important figure in the armed struggle.",
-    image: "/heroes/surya-sen.png",
+    image: "/freedomfighters/fightersurya.png",
   },
   {
     name: "Alluri Sitarama Raju",
@@ -205,23 +244,41 @@ const freedomFighters: FreedomFighter[] = [
     role: "Tribal Resistance",
     struggle:
       "He led tribal communities against colonial policies in the forest regions of present-day Andhra Pradesh.",
-    image: "/heroes/alluri-sitarama-raju.png",
+    image: "/freedomfighters/fighteralluri.png",
+  },
+ 
+  {
+    name: "Kittur Chennamma",
+    years: "1778 — 1829",
+    role: "Queen of Kittur",
+    struggle:
+      "One of the earliest Indian rulers to lead an armed rebellion against the British East India Company, decades before the 1857 uprising.",
+    image: "/freedomfighters/kitturrani.png",
+  },
+
+  {
+    name: "Madam Bhikaji Cama",
+    years: "1861 — 1936",
+    role: "Revolutionary · Diaspora",
+    struggle:
+      "She unfurled an early version of India's independence flag on foreign soil and campaigned internationally for the cause of freedom.",
+    image: "/freedomfighters/Madam.png",
   },
   {
-    name: "Birsa Munda",
-    years: "1875 — 1900",
-    role: "Tribal Leader",
+    name: "Jayaprakash Narayan",
+    years: "1902 — 1979",
+    role: "Socialist Leader",
     struggle:
-      "He led a powerful movement among tribal communities against colonial authority and exploitation.",
-    image: "/heroes/birsa-munda.png",
+      "He was active in underground resistance during the Quit India Movement and remained a lifelong voice for democratic accountability.",
+    image: "/freedomfighters/jayaprakash.png",
   },
   {
-    name: "Begum Hazrat Mahal",
-    years: "1820 — 1879",
-    role: "1857 Resistance",
+    name: "Lal Bahadur Shastri",
+    years: "1904 — 1966",
+    role: "Nationalist Leader",
     struggle:
-      "She became a major leader of resistance in Awadh during the uprising of 1857 and refused to accept British control.",
-    image: "/heroes/begum-hazrat-mahal.png",
+      "Jailed multiple times during the freedom struggle, he later became independent India's second Prime Minister, remembered for his humility and resolve.",
+    image: "/freedomfighters/bahadur.png",
   },
   {
     name: "Tantia Tope",
@@ -229,7 +286,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Military Leader",
     struggle:
       "One of the important military leaders of 1857 who continued resistance across central India even after the uprising weakened.",
-    image: "/heroes/tantia-tope.png",
+    image: "/freedomfighters/fightertantia.png",
   },
   {
     name: "Rajendra Prasad",
@@ -237,7 +294,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Nationalist Leader",
     struggle:
       "He participated in the national movement, endured imprisonment and later became independent India's first President.",
-    image: "/heroes/rajendra-prasad.png",
+    image: "/freedomfighters/fighterrajendra.png",
   },
   {
     name: "C. Rajagopalachari",
@@ -245,15 +302,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Freedom Movement Leader",
     struggle:
       "He participated actively in nationalist politics and helped carry the movement through the difficult transition toward independence.",
-    image: "/heroes/c-rajagopalachari.png",
-  },
-  {
-    name: "Kasturba Gandhi",
-    years: "1869 — 1944",
-    role: "Freedom Movement Activist",
-    struggle:
-      "She participated in the national movement, endured imprisonment and became an important figure in the everyday struggle for independence.",
-    image: "/heroes/kasturba-gandhi.png",
+    image: "/freedomfighters/fighterrajagopal.png",
   },
 ];
 
@@ -262,10 +311,8 @@ const freedomFighters: FreedomFighter[] = [
 ============================================================ */
 
 const moreFreedomFighters: string[] = [
-  "Khudiram Bose",
   "Kanaklata Barua",
   "Preetilata Waddedar",
-  "Velu Nachiyar",
   "Rani Gaidinliu",
   "Tirot Sing",
   "Peer Ali Khan",
@@ -274,7 +321,6 @@ const moreFreedomFighters: string[] = [
   "Bakht Khan",
   "Moulvi Ahmadullah Shah",
   "Nana Saheb",
-  "Kittur Chennamma",
   "Pazhassi Raja",
   "Sohan Singh Bhakna",
   "Kartar Singh Sarabha",
@@ -286,8 +332,6 @@ const moreFreedomFighters: string[] = [
   "Bagha Jatin",
   "Prafulla Chaki",
   "Jatin Das",
-  "Shivaram Rajguru",
-  "Sukhdev Thapar",
   "Yogendra Shukla",
   "Ganesh Ghosh",
   "Kalpana Dutt",
@@ -295,14 +339,12 @@ const moreFreedomFighters: string[] = [
   "Suniti Choudhury",
   "Santi Ghosh",
   "Durga Bhabhi",
-  "Madam Bhikaji Cama",
   "Lala Har Dayal",
   "Chittaranjan Das",
   "Motilal Nehru",
   "Vithalbhai Patel",
   "Purushottam Das Tandon",
   "Govind Ballabh Pant",
-  "Jayaprakash Narayan",
   "Ram Manohar Lohia",
   "Acharya Narendra Dev",
   "Sucheta Kripalani",
@@ -319,11 +361,9 @@ const moreFreedomFighters: string[] = [
   "Prem Kumar Sahgal",
   "Mohan Singh",
   "Ganesh Shankar Vidyarthi",
-  "Vinayak Damodar Savarkar",
   "Ganesh Damodar Savarkar",
   "Shyamji Krishna Varma",
   "Sohan Singh Josh",
-  "Udham Singh",
   "Bhagwati Charan Vohra",
   "Yashpal",
   "Shiv Verma",
@@ -342,7 +382,6 @@ const moreFreedomFighters: string[] = [
   "Azizan Bai",
   "Raja Mahendra Pratap",
   "Sri Aurobindo",
-  "Lal Bahadur Shastri",
   "Baba Ramchandra",
   "Swami Sahajanand Saraswati",
   "Indulal Yagnik",
@@ -490,7 +529,7 @@ function HeroPhoto() {
 
   return (
     <img
-      src="/heroes/independence-day-1947.jpg"
+      src="/freedomfighters/1independence.png"
       alt="India's first Independence Day, 15 August 1947"
       onError={() => setError(true)}
       loading="lazy"
@@ -594,7 +633,7 @@ function IndependenceHero() {
           The Morning India Became Free
         </h2>
 
-        <div className="relative mx-auto mt-6 aspect-[16/10] max-w-4xl overflow-hidden border-[3px] border-[#1E1710] shadow-[8px_8px_0_#1E1710]">
+        <div className="relative mx-auto mt-6 aspect-[10/5] max-w-4xl overflow-hidden border-[3px] border-[#1E1710] shadow-[8px_8px_0_#1E1710]">
           <HeroPhoto />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 right-4">
@@ -799,14 +838,14 @@ function NamesRoll() {
               fontWeight: 900,
             }}
           >
-            A HUNDRED MORE WHO FOUGHT
+             MORE WHO FOUGHT
           </h2>
 
           <p
             className="mx-auto mt-3 max-w-xl text-[10px] italic leading-[1.8]"
             style={{ fontFamily: "'Libre Baskerville', serif" }}
           >
-            No card could hold every name. These belong here too.
+           These belong here too.
           </p>
         </div>
 
@@ -845,15 +884,15 @@ function LetterSection() {
             </p>
 
             <h2
-              className="mt-2 text-[clamp(2rem,4.5vw,4rem)] leading-[.78]"
+              className="mt-2 text-[clamp(2rem,4.5vw,4rem)] leading-[1]"
               style={{
                 fontFamily: "'Playfair Display', serif",
                 fontWeight: 900,
               }}
             >
-              TO THE ONES
-              <br />
-              NOT PICTURED.
+           TO THE ONES
+<br />
+HISTORY DIDN'T FRAME
             </h2>
           </div>
 
@@ -883,43 +922,31 @@ function LetterSection() {
           </div>
 
           <div
-            className="text-[11px] leading-[1.95] sm:text-[12px]"
-            style={{ fontFamily: "'Libre Baskerville', serif" }}
-          >
-            <p>
-              We know a few of your names, even if we could not fit you here.
-              <strong> Khudiram Bose</strong>, hanged at eighteen.{" "}
-              <strong>Kanaklata Barua</strong>, shot at seventeen while
-              carrying the flag. <strong>Preetilata Waddedar</strong>, who
-              chose death over capture. <strong>Velu Nachiyar</strong>, who
-              fought decades before the country had a word for freedom.{" "}
-              <strong>Rani Gaidinliu</strong>, who led a movement from the
-              hills while still a teenager. <strong>Tirot Sing</strong>, who
-              resisted from Meghalaya. <strong>Peer Ali Khan</strong>, hanged
-              in a Patna bazaar for refusing to name his comrades.
-            </p>
+  className="text-[11px] leading-[1.95] sm:text-[12px]"
+  style={{ fontFamily: "'Libre Baskerville', serif" }}
+>
+  <p>
+    We do not know most of their names. The ones who hid a
+    stranger for one night. The mothers who waited by the door
+    for sons who never returned. The ones who fed a movement out
+    of their own kitchens, unrecorded, unremembered.
+  </p>
 
-            <p className="mt-5">
-              And there were thousands more — nameless in our textbooks,
-              unnumbered in our archives, uncounted in our memory.
-            </p>
+  <p className="mt-5">
+    No textbook holds their names. But somewhere in this soil,
+    they are still there — in the freedom we now call ordinary.
+  </p>
 
-            <p className="mt-5">
-              We could not print every name. But we can promise this much:
-              the freedom we live in was never carried by a handful of
-              people. It was carried by all of you.
-            </p>
+  <p className="mt-5">
+    Wherever your names are lost, we remember that you existed.
+  </p>
 
-            <p className="mt-5">
-              Wherever your names are lost, we remember that you existed.
-            </p>
-
-            <p className="mt-7 text-right text-[clamp(1.05rem,1.9vw,1.4rem)] italic">
-              With gratitude,
-              <br />
-              <span className="font-semibold">A generation born free.</span>
-            </p>
-          </div>
+  <p className="mt-7 text-right text-[clamp(1.05rem,1.9vw,1.4rem)] italic">
+    With gratitude,
+    <br />
+    <span className="font-semibold">A generation born free.</span>
+  </p>
+</div>
         </div>
       </div>
     </section>
@@ -944,11 +971,11 @@ function EndSection() {
         </p>
 
         <h2
-          className="mt-5 text-[clamp(3rem,7vw,6.5rem)] leading-[.7]"
+          className="mt-5 text-[clamp(3rem,7vw,6.5rem)] leading-[1]"
           style={{
             fontFamily: "'Playfair Display', serif",
             fontWeight: 900,
-            letterSpacing: "-.055em",
+            
           }}
         >
           FREEDOM

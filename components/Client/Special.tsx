@@ -8,8 +8,15 @@ import { useGSAP } from "@gsap/react";
 import { motion } from "framer-motion";
 import { Languages, Utensils, Landmark, Sparkles, Flag, ArrowRight } from "lucide-react";
 import { satoshiLight, satoshiRegular, satoshiMedium, rigata } from "../../font/font";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+/* ========================================================================= */
+/* PALETTE                                                                   */
+/* ========================================================================= */
+
+const CREAM = "#F5EFE0";
 
 /* ========================================================================= */
 /* DATA                                                                      */
@@ -28,7 +35,7 @@ const indiaStories = [
     number: "02",
     title: "Many cultures.",
     text: "A wedding in Kerala looks nothing like one in Punjab. A festival in Bengal shares almost nothing with one in Rajasthan. And yet, every one of them feels unmistakably Indian.",
-    image: "/india/religion.png",
+    image: "/freedom/indian-culture.png",
     icon: Sparkles,
     tint: "green",
   },
@@ -52,7 +59,7 @@ const indiaStories = [
     number: "05",
     title: "One India.",
     text: "Not because everyone speaks the same language, eats the same food, or prays the same way. Because somewhere between all that difference, everyone still calls it home.",
-    image: "/india/seasons.png",
+    image: "/india/religion.png",
     icon: Flag,
     tint: "saffron",
   },
@@ -60,17 +67,101 @@ const indiaStories = [
 
 const problems = [
   "Corruption",
-  "Rapes",
+  "Unemployment",
+  "Poverty",
+  "Rape",
+  "Dowry",
+  "Casteism",
+  
+  
   "Discrimination",
-  "Reservation",
+  "Childlabor",
+  
+  "Harassment",
+  
+  
+  "Nepotism",
+  "Scams",
+  "Pollution",
+  "Deforestation",
+
+  "Homelessness",
+  "Malnutrition",
+  "Illiteracy",
+  "WaterScarcity",
+  
+  "Inflation",
+  "Underfunding",
+  "Redtapism",
+  "Judicialdelay",
+  "Cybercrime",
+  "Misinformation",
+  "Drugabuse",
+  "Smuggling",
+  "Encroachment",
+  "Littering",
+  "Overcrowding",
+  "Congestion",
+
+  "Extortion",
+  "Blackmoney",
+  "Exploitation"
 ];
 
-const marqueeImages = [
-  "/quotes/Bhagat.png",
-  "/quotes/Mangal.png",
-  "/quotes/Tagore.png",
-  "/quotes/Bose.png",
-  "/quotes/Chandra.png",
+const freedomFightersMarquee = [
+  {
+    image: "/people/antim-panghal.png",
+    name: "Antim Panghal",
+    achievement: "India's first U20 World Champion in women's wrestling",
+  },
+  {
+    image: "/people/gukesh-chess.png",
+    name: "D. Gukesh",
+    achievement: "Youngest undisputed World Chess Champion",
+  },
+  {
+    image: "/people/raj-shamani.png",
+    name: "Raj Shamani",
+    achievement: "Entrepreneur and host of the Figuring Out podcast",
+  },
+  {
+    image: "/people/nikhat-zareen.png",
+    name: "Nikhat Zareen",
+    achievement: "Two-time World Boxing Champion",
+  },
+  {
+    image: "/people/suhani-mohan.png",
+    name: "Suhani Mohan",
+    achievement: "Co-founder of Saral Designs, advancing affordable menstrual hygiene",
+  },
+];
+
+const modernIndiaMarquee = [
+  {
+    image: "/people/manu-bhaker.png",
+    name: "Manu Bhaker",
+    achievement: "First Indian to win two medals at the same Olympic Games",
+  },
+  {
+    image: "/people/lakshya-sen.png",
+    name: "Lakshya Sen",
+    achievement: "Commonwealth Games champion and Thomas Cup winner",
+  },
+  {
+    image: "/people/neeraj=chopra.png",
+    name: "Neeraj Chopra",
+    achievement: "India's first Olympic gold medallist in athletics",
+  },
+  {
+    image: "/people/ritesh-agarwal.png",
+    name: "Ritesh Agarwal",
+    achievement: "Founder and Group CEO of OYO's parent company",
+  },
+  {
+    image: "/people/ritu-karidhai.png",
+    name: "Ritu Karidhal",
+    achievement: "ISRO scientist and mission director of Chandrayaan-2",
+  },
 ];
 
 /* ========================================================================= */
@@ -87,10 +178,12 @@ function TricolorBar({ className = "" }: { className?: string }) {
   );
 }
 
-/* Wraps an important word in a saffron -> white -> green gradient fill */
 function TricolorWord({ children }: { children: React.ReactNode }) {
   return (
-    <span className="bg-gradient-to-r from-[#FF9933] via-[#f4d9a0] to-[#138808] bg-clip-text text-transparent">
+    <span
+      className="bg-linear-to-r from-[#FF9933] via-[#f4d9a0] to-[#138808] bg-clip-text"
+      style={{ WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
+    >
       {children}
     </span>
   );
@@ -98,9 +191,6 @@ function TricolorWord({ children }: { children: React.ReactNode }) {
 
 /* ========================================================================= */
 /* STORY CARD                                                               */
-/*                                                                           */
-/* Cards are stacked vertically.                                            */
-/* Each new card slides in from the opposite side on scroll.                */
 /* ========================================================================= */
 
 interface StorySceneProps {
@@ -116,33 +206,23 @@ function StoryScene({ item, index }: StorySceneProps) {
 
   return (
     <motion.article
-      className="story-scene relative block w-full overflow-hidden px-5 py-20 md:px-12 md:py-28 lg:px-16 lg:py-36"
-      initial={{ opacity: 0, x: fromLeft ? -120 : 120, y: 20 }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      className="story-scene relative block w-full overflow-hidden px-5 py-14 md:px-12 md:py-20 lg:px-16 lg:py-24"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* colourful ambient blob */}
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute -z-10 h-[38rem] w-[38rem] rounded-full blur-3xl ${
-          isSaffron
-            ? "bg-[#FF9933]/[0.09]"
-            : "bg-[#138808]/[0.09]"
-        } ${fromLeft ? "-left-40 -top-20" : "-right-40 -top-20"}`}
-      />
-
-      <div className="relative mx-auto w-full max-w-7xl">
-        <div className="pointer-events-none absolute -left-2 -top-8">
+      <div className="relative mx-auto w-full max-w-6xl">
+        <div className="pointer-events-none absolute -left-2 -top-6">
           <span
             className="select-none font-medium leading-none tracking-[-0.1em] text-black/[0.035]"
-            style={{ fontSize: "clamp(8rem, 20vw, 22rem)" }}
+            style={{ fontSize: "clamp(6rem, 15vw, 16rem)" }}
           >
             {item.number}
           </span>
         </div>
 
-        <div className="relative z-10 mb-8 flex items-center gap-3 md:mb-12">
+        <div className="relative z-10 mb-6 flex items-center gap-3 md:mb-9">
           <span
             className="text-[9px] uppercase tracking-[0.35em]"
             style={{ color: accent, opacity: 0.6 }}
@@ -152,23 +232,23 @@ function StoryScene({ item, index }: StorySceneProps) {
         </div>
 
         <div
-          className={`relative z-10 flex w-full flex-col items-center gap-10 md:gap-16 lg:gap-20 ${
+          className={`relative z-10 flex w-full flex-col items-center gap-8 md:gap-12 lg:gap-14 ${
             fromLeft ? "md:flex-row" : "md:flex-row-reverse"
           }`}
         >
           <motion.div
-            className="story-card relative w-full md:w-[56%]"
-            initial={{ opacity: 0, x: fromLeft ? -60 : 60 }}
+            className="story-card relative w-full md:w-[52%]"
+            initial={{ opacity: 0, x: fromLeft ? -36 : 36 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -5 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -4 }}
           >
             <div
-              className={`story-image-wrapper relative h-[38vh] min-h-[250px] w-[92%] overflow-hidden sm:h-[42vh] md:h-[62vh] md:min-h-[460px] md:w-full shadow-[0_30px_60px_-25px_rgba(0,0,0,0.28)] ${
+              className={`story-image-wrapper relative h-[30vh] min-h-[210px] w-[92%] overflow-hidden sm:h-[34vh] md:h-[48vh] md:min-h-[360px] md:w-full shadow-[0_25px_50px_-25px_rgba(0,0,0,0.28)] ${
                 fromLeft
-                  ? "rounded-tl-[3.5rem] rounded-br-[3.5rem] rounded-tr-2xl rounded-bl-2xl"
-                  : "rounded-tr-[3.5rem] rounded-bl-[3.5rem] rounded-tl-2xl rounded-br-2xl"
+                  ? "rounded-tl-[2.75rem] rounded-br-[2.75rem] rounded-tr-2xl rounded-bl-2xl"
+                  : "rounded-tr-[2.75rem] rounded-bl-[2.75rem] rounded-tl-2xl rounded-br-2xl"
               }`}
             >
               <Image
@@ -177,30 +257,27 @@ function StoryScene({ item, index }: StorySceneProps) {
                 fill
                 priority={index === 0}
                 className="story-image object-cover transition-transform duration-700 ease-out hover:scale-[1.025]"
-                sizes="(max-width: 768px) 100vw, 56vw"
+                sizes="(max-width: 768px) 100vw, 52vw"
               />
-
               <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/25 to-transparent" />
             </div>
           </motion.div>
 
           <motion.div
-            className="story-content relative z-10 w-full md:w-[44%]"
-            initial={{ opacity: 0, x: fromLeft ? 60 : -60 }}
+            className="story-content relative z-10 w-full md:w-[48%]"
+            initial={{ opacity: 0, x: fromLeft ? 36 : -36 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="story-content-inner">
-              <div className="story-meta mb-6 flex items-center gap-4">
+            <div className="story-content-inner rounded-3xl p-7 md:p-9">
+              <div className="story-meta mb-5 flex items-center gap-4">
                 <span
-                  className={`flex h-11 w-11 items-center justify-center rounded-full ${
-                    isSaffron
-                      ? "bg-[#FF9933]/10 text-[#c96a00]"
-                      : "bg-[#138808]/10 text-[#0f6b06]"
+                  className={`flex h-10 w-10 items-center justify-center rounded-full ${
+                    isSaffron ? "bg-[#FF9933]/10 text-[#c96a00]" : "bg-[#138808]/10 text-[#0f6b06]"
                   }`}
                 >
-                  <Icon size={20} strokeWidth={1.75} />
+                  <Icon size={18} strokeWidth={1.75} />
                 </span>
                 <span className="h-px w-8 bg-black/15" />
                 <span
@@ -212,34 +289,29 @@ function StoryScene({ item, index }: StorySceneProps) {
               </div>
 
               <h3
-                className="story-title max-w-xl font-medium leading-[0.86] tracking-[-0.07em]"
-                style={{ fontSize: "clamp(3.2rem, 6.5vw, 7rem)" }}
+                className="story-title max-w-xl font-medium leading-[0.88] tracking-[-0.06em]"
+                style={{ fontSize: "clamp(2.4rem, 5vw, 5rem)" }}
               >
                 {item.title.split(" ")[0]}{" "}
                 <TricolorWord>{item.title.split(" ").slice(1).join(" ")}</TricolorWord>
               </h3>
 
-              <TricolorBar className="mt-6" />
+              <TricolorBar className="mt-5" />
 
               <p
-                className="story-description mt-7 max-w-md leading-relaxed"
+                className="story-description mt-6 max-w-md leading-relaxed"
                 style={{
                   fontFamily: satoshiRegular.style.fontFamily,
-                  fontSize: "clamp(1.05rem, 1.5vw, 1.3rem)",
+                  fontSize: "clamp(0.95rem, 1.3vw, 1.1rem)",
                   color: "#3d3730",
                 }}
               >
                 {item.text}
               </p>
 
-              <div
-                className="mt-9 flex items-center gap-3"
-                style={{ color: accent, opacity: 0.7 }}
-              >
+              <div className="mt-7 flex items-center gap-3" style={{ color: accent, opacity: 0.7 }}>
                 <span className="h-px w-8 bg-current" />
-                <span className="text-[9px] uppercase tracking-[0.3em]">
-                  Continue
-                </span>
+                <span className="text-[9px] uppercase tracking-[0.3em]">Continue</span>
               </div>
             </div>
           </motion.div>
@@ -253,12 +325,19 @@ function StoryScene({ item, index }: StorySceneProps) {
 /* IMAGE MARQUEE                                                             */
 /* ========================================================================= */
 
-interface ImageMarqueeProps {
-  direction: "left" | "right";
+interface MarqueeItem {
+  image: string;
+  name: string;
+  achievement: string;
 }
 
-function ImageMarquee({ direction }: ImageMarqueeProps) {
-  const images = [...marqueeImages, ...marqueeImages];
+interface ImageMarqueeProps {
+  direction: "left" | "right";
+  items: MarqueeItem[];
+}
+
+function ImageMarquee({ direction, items }: ImageMarqueeProps) {
+  const doubled = [...items, ...items];
 
   return (
     <div className="marquee-window w-[120%] -translate-x-[10%] overflow-hidden">
@@ -267,22 +346,20 @@ function ImageMarquee({ direction }: ImageMarqueeProps) {
           direction === "left" ? "animate-india-left" : "animate-india-right"
         }`}
       >
-        {images.map((image, index) => (
+        {doubled.map((item, index) => (
           <div
-            key={`${image}-${index}`}
+            key={`${item.image}-${item.name}-${index}`}
             className={`marquee-image relative h-[28vw] max-h-[300px] min-h-[170px] w-[36vw] min-w-[250px] max-w-[430px] shrink-0 overflow-hidden shadow-[0_20px_45px_-20px_rgba(0,0,0,0.3)] ${
               index % 2 === 0
                 ? "rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-lg rounded-bl-lg"
                 : "rounded-tr-[2.5rem] rounded-bl-[2.5rem] rounded-tl-lg rounded-br-lg"
             }`}
           >
-            <Image
-              src={image}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="430px"
-            />
+            <Image src={item.image} alt={item.name} fill className="object-cover" sizes="430px" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent p-4">
+              <p className="text-sm font-medium text-white">{item.name}</p>
+              <p className="text-[11px] text-white/75">{item.achievement}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -363,84 +440,20 @@ export default function IndiaJourney() {
   const root = useRef<HTMLDivElement>(null);
   const brightnessSection = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      /* =================================================================== */
-      /* DARK → LIGHT                                                        */
-      /* =================================================================== */
-
-      if (root.current && brightnessSection.current) {
-        gsap.to(root.current, {
-          backgroundColor: "#fef3c7",
-          color: "#151515",
-          ease: "none",
-          scrollTrigger: {
-            trigger: brightnessSection.current,
-            start: "top 90%",
-            end: "top 20%",
-            scrub: 1.2,
-          },
-        });
-      }
-
-      /* =================================================================== */
-      /* MARQUEE PARALLAX                                                    */
-      /* =================================================================== */
-
-      const marqueeElements = gsap.utils.toArray<HTMLElement>(".marquee-image");
-
-      marqueeElements.forEach((image, index) => {
-        gsap.to(image, {
-          y: index % 2 === 0 ? -25 : 25,
-          rotate: index % 2 === 0 ? -1 : 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: brightnessSection.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1,
-          },
-        });
-      });
-
-      /* =================================================================== */
-      /* FINAL STORY                                                         */
-      /* =================================================================== */
-
-      const finalStory = document.querySelector<HTMLElement>(".final-story");
-
-      if (finalStory) {
-        gsap.fromTo(
-          finalStory,
-          { opacity: 0, y: 60, scale: 0.96 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: finalStory,
-              start: "top 80%",
-              end: "top 45%",
-              scrub: true,
-            },
-          }
-        );
-      }
-    },
-    { scope: root }
-  );
-
   return (
     <main
       ref={root}
-      className="relative w-full overflow-hidden bg-amber-50 text-[#151515]"
+      className="relative w-full overflow-hidden text-[#151515]"
+      style={{ backgroundColor: CREAM }}
     >
       {/* ================================================================== */}
       {/* WHY INDIA                                                           */}
       {/* ================================================================== */}
 
-      <section className="relative flex min-h-screen flex-col items-center justify-center bg-amber-50 px-6 py-32 text-center md:px-16">
+      <section
+        className="relative flex min-h-screen flex-col items-center justify-center px-6 py-32 text-center md:px-16"
+        style={{ backgroundColor: CREAM }}
+      >
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -486,7 +499,7 @@ export default function IndiaJourney() {
       {/* SPECIAL CARDS                                                       */}
       {/* ================================================================== */}
 
-      <section className="relative bg-amber-50 py-8 md:py-16">
+      <section className="relative py-8 md:py-16" style={{ backgroundColor: CREAM }}>
         <div className="relative h-full w-full">
           {indiaStories.map((item, index) => (
             <StoryScene key={item.number} item={item} index={index} />
@@ -499,9 +512,14 @@ export default function IndiaJourney() {
       {/* ================================================================== */}
 
       <section className="problem-section relative overflow-hidden bg-[#dededb] px-5 py-28 text-[#242424] shadow-[inset_0_50px_70px_-55px_rgba(0,0,0,0.35),inset_0_-50px_70px_-55px_rgba(0,0,0,0.35)] md:px-12 md:py-40 lg:px-16">
-        {/* soft fade so the gray doesn't hit abruptly */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-amber-50 to-transparent md:h-40" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-amber-50 to-transparent md:h-40" />
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b to-transparent md:h-40"
+          style={{ backgroundImage: `linear-gradient(to bottom, ${CREAM}, transparent)` }}
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t to-transparent md:h-40"
+          style={{ backgroundImage: `linear-gradient(to top, ${CREAM}, transparent)` }}
+        />
 
         <div className="relative mx-auto flex min-h-[72vh] max-w-7xl flex-col justify-center">
           <motion.p
@@ -541,16 +559,47 @@ export default function IndiaJourney() {
             transition={{ duration: 0.8, delay: 0.35 }}
             className="mt-8 md:ml-[25%]"
           >
-            <button
-              type="button"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#242424] px-7 py-3.5 text-sm tracking-[0.05em] text-white transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[#8a1f1f]"
-            >
-              See full problems
-              <ArrowRight
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </button>
+             
+      <Link
+        href="/Problems"
+        className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-9 py-3.5 text-xs font-bold uppercase tracking-[0.2em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+        style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          backgroundColor: "#1E1710",
+          color: "#F5EFE0",
+          boxShadow:
+            "0 20px 45px -20px #1E171080, 0 0 0 1px #D9720A33",
+        }}
+      >
+        <span
+          aria-hidden
+          className="absolute inset-0 -z-0 -translate-x-[120%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[120%]"
+          style={{
+            background:
+              "linear-gradient(100deg, transparent 20%, #D9720A33 45%, #ffffff22 55%, #0F7B3D33 70%, transparent 85%)",
+          }}
+        />
+
+        <span className="relative z-10">
+          Veiw Full Problems
+        </span>
+
+        <svg
+          aria-hidden
+          viewBox="0 0 16 16"
+          fill="none"
+          className="relative z-10 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+          style={{ color: "#D9720A" }}
+        >
+          <path
+            d="M3 8h10M9 4l4 4-4 4"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </Link>
           </motion.div>
         </div>
       </section>
@@ -561,7 +610,8 @@ export default function IndiaJourney() {
 
       <section
         ref={brightnessSection}
-        className="relative overflow-hidden bg-amber-50 py-40 text-[#151515]"
+        className="relative overflow-hidden py-40 text-[#151515]"
+        style={{ backgroundColor: CREAM }}
       >
         <div className="mx-auto max-w-7xl px-6 md:px-16">
           <div className="mb-32 max-w-6xl">
@@ -603,12 +653,12 @@ export default function IndiaJourney() {
 
         {/* TOP MARQUEE */}
         <div className="relative py-5">
-          <ImageMarquee direction="left" />
+          <ImageMarquee direction="left" items={freedomFightersMarquee} />
         </div>
 
         {/* SECOND MARQUEE */}
         <div className="relative py-5">
-          <ImageMarquee direction="right" />
+          <ImageMarquee direction="right" items={modernIndiaMarquee} />
         </div>
 
         {/* FINAL STORY */}

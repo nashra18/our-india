@@ -4,6 +4,7 @@ import { motion, type Easing } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { satoshiLight, satoshiRegular, spectralBridgeRegular } from "@/font/font";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -27,12 +28,11 @@ const fadeUp = {
 
 // word-by-word cinematic reveal for the question
 const wordReveal = {
-  hidden: { opacity: 0, y: 30, filter: "blur(10px)" },
+  hidden: { opacity: 0, y: 20 },
   show: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.9, delay, ease: easeOut },
+    transition: { duration: 0.6, delay, ease: easeOut },
   }),
 };
 
@@ -45,18 +45,19 @@ const milestones = [
     note: "The revolt that first shook colonial rule. Sepoys rose against the East India Company, and for the first time, a scattered idea of resistance began to feel like one nation.",
     image: "/Journey/first-war.png",
   },
-  {
-    year: "1885",
-    title: "Indian National Congress",
-    note: "A political voice begins to organize. What started as a modest gathering of reformers slowly grew into the platform that would carry the demand for self-rule for decades.",
-    image: "/Journey/congress.png",
-  },
+  
   {
     year: "1905",
     title: "Partition of Bengal",
     note: "An attempt to divide a people along religious lines instead united them. The Swadeshi movement was born here, turning boycott and self-reliance into tools of protest.",
-    image: "/Journey/first-war.png",
+    image: "/history/historybengal.png",
   },
+  {
+  year: "1915",
+  title: "Gandhi Returns to India",
+  note: "After years in South Africa, Mahatma Gandhi returned to India, bringing with him a new approach to resistance. His ideas of truth and non-violence.",
+  image: "/freedom/freedomG.png",
+},
   {
     year: "1919",
     title: "Jallianwala Bagh",
@@ -64,22 +65,23 @@ const milestones = [
     image: "/Journey/jb-incident.png",
   },
   {
+  year: "1928",
+  title: "Simon Commission",
+  note: "The arrival of a British commission with no Indian member sparked protests across the country. The cry of “Simon Go Back” echoed through the streets.",
+  image: "/Journey/quitIndia.png",
+},
+  {
     year: "1930",
     title: "Dandi March",
     note: "Salt becomes a symbol of defiance. A 240-mile walk to the sea showed the world that freedom didn't need weapons — just the will of ordinary people who kept walking.",
     image: "/Journey/dandiMarch.png",
   },
-  {
-    year: "1935",
-    title: "Government of India Act",
-    note: "A cautious step toward self-governance was offered by the colonial government, yet it only sharpened the demand for something the Act never truly gave: complete freedom.",
-    image: "/Journey/congress.png",
-  },
+  
   {
     year: "1942",
     title: "Quit India Movement",
     note: "The final call — Do or Die. Every corner of the country answered at once, and the message to the empire was no longer a request. It was a deadline.",
-    image: "/Journey/quitIndia.png",
+    image: "/freedom/quitindia1.png",
   },
   {
     year: "1947",
@@ -218,7 +220,7 @@ function Introduction() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.6 }}
-                custom={0.2 + i * 0.12}
+                custom={0.15 + i * 0.08}
                 variants={wordReveal}
                 className="inline-block"
                 style={word === "freedom?" ? { color: SAFFRON } : undefined}
@@ -281,8 +283,8 @@ function Introduction() {
                 {m.title}
               </h3>
               <p
-                className={`${satoshiLight.className} mt-3 text-[17px] sm:text-[18px] leading-[1.65] text-center max-w-[300px]`}
-                style={{ color: `${INK}88` }}
+                className={`${satoshiLight.className} mt-3 text-gray-600 text-[17px] sm:text-[18px] leading-[1.65] text-center max-w-[300px]`}
+                // style={{ color: `${INK}88` }}
               >
                 {m.note}
               </p>
@@ -306,53 +308,47 @@ function Introduction() {
           style={{ backgroundColor: `${GREEN}80` }}
         />
 
-        <motion.button
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.6 }}
-          custom={0.15}
-          variants={fadeUp}
-          whileHover="hover"
-          animate="rest"
-          className={`${spectralBridgeRegular.className} font-semibold group relative inline-flex items-center gap-4 rounded-full px-12 py-6 text-[17px] sm:text-[19px] cursor-pointer overflow-hidden`}
+      
+      <Link
+        href="/Journey"
+        className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-9 py-3.5 text-xs font-bold uppercase tracking-[0.2em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+        style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          backgroundColor: "#1E1710",
+          color: "#F5EFE0",
+          boxShadow:
+            "0 20px 45px -20px #1E171080, 0 0 0 1px #D9720A33",
+        }}
+      >
+        <span
+          aria-hidden
+          className="absolute inset-0 -z-0 -translate-x-[120%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[120%]"
           style={{
-            backgroundColor: INK,
-            color: CREAM,
-            boxShadow: `0 25px 50px -20px ${INK}80, 0 0 0 1px ${SAFFRON}33`,
+            background:
+              "linear-gradient(100deg, transparent 20%, #D9720A33 45%, #ffffff22 55%, #0F7B3D33 70%, transparent 85%)",
           }}
-        >
-          {/* sweeping tricolor sheen on hover */}
-          <motion.span
-            aria-hidden
-            className="absolute inset-0 -z-0"
-            style={{
-              background: `linear-gradient(100deg, transparent 20%, ${SAFFRON}33 45%, #ffffff22 55%, ${GREEN}33 70%, transparent 85%)`,
-            }}
-            variants={{
-              rest: { x: "-120%" },
-              hover: { x: "120%" },
-            }}
-            transition={{ duration: 0.9, ease: easeOut }}
-          />
+        />
 
-          <span className="relative z-10">See The Full Journey</span>
-          <motion.svg
-            variants={{ rest: { x: 0, scale: 1 }, hover: { x: 5, scale: 1.1 } }}
-            transition={{ duration: 0.3, ease: easeOut }}
-            className="relative z-10 w-5 h-5"
-            style={{ color: SAFFRON }}
-            viewBox="0 0 16 16"
-            fill="none"
-          >
-            <path
-              d="M3 8h10M9 4l4 4-4 4"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </motion.svg>
-        </motion.button>
+        <span className="relative z-10">
+          Veiw Full Journey
+        </span>
+
+        <svg
+          aria-hidden
+          viewBox="0 0 16 16"
+          fill="none"
+          className="relative z-10 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+          style={{ color: "#D9720A" }}
+        >
+          <path
+            d="M3 8h10M9 4l4 4-4 4"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </Link>
       </section>
 
       {/* STATS */}

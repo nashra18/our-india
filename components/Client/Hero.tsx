@@ -30,15 +30,10 @@ type MarqueeProps = PropsWithChildren & {
 
 function Marquee({ children, speed = 3.5, className, style }: MarqueeProps) {
   const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, { mass: 1, damping: 50, stiffness: 400 });
-  const velocityFactor = useTransform(smoothVelocity, [-1000, 1000], [-2, 2], { clamp: true });
 
   useAnimationFrame((t, delta) => {
     const dt = delta / 1000;
-    const boost = velocityFactor.get();
-    let next = baseX.get() - speed * dt - boost * speed * dt;
+    let next = baseX.get() - speed * dt;
     if (next <= -50) next += 50;
     if (next > 0) next -= 50;
     baseX.set(next);
@@ -128,7 +123,7 @@ const marqueeText =
           key={isDesktop ? "desktop" : "mobile"}
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
-          src={isDesktop ? "/video/phone2.mp4" : "/phone.mp4.mp4"}
+          src={isDesktop ? "/video/india.desktop.mp4" : "/video/phone2.mp4"}
           muted={muted}
           autoPlay
           loop

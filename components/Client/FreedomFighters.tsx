@@ -41,17 +41,7 @@ export interface Fighter {
 }
 
 const DEFAULT_FIGHTERS: Fighter[] = [
-  {
-    name: "Mahatma Gandhi",
-    years: "1869 – 1948",
-    title: "Father of the Nation",
-    quote: "Be the change you wish to see.",
-    description:
-      "Led India's independence movement through disciplined non-violence, turning civil disobedience into a force strong enough to move an empire.",
-    accent: "#C9A24B",
-    image: "/freedom/freedomG.png",
-    desktopImage: "/freedom/freedomG-desktop.png",
-  },
+ 
   {
     name: "Bhagat Singh",
     years: "1907 – 1931",
@@ -61,7 +51,18 @@ const DEFAULT_FIGHTERS: Fighter[] = [
       "A fearless young revolutionary whose execution at twenty-three turned him into a symbol of defiance for a generation that followed.",
     accent: "#C15B3E",
     image: "/freedom/freedomB.png",
-    desktopImage: "/freedom/freedomB-desktop.png",
+    desktopImage: "/freedom/desktop.bhagat.png",
+  },
+    {
+    name: "Mahatma Gandhi",
+    years: "1869 – 1948",
+    title: "Father of the Nation",
+    quote: "Be the change you wish to see.",
+    description:
+      "Led India's independence movement through disciplined non-violence, turning civil disobedience into a force strong enough to move an empire.",
+    accent: "#C9A24B",
+    image: "/freedom/freedomG.png",
+    desktopImage: "/freedom/mg.png",
   },
   {
     name: "Subhas Chandra Bose",
@@ -72,7 +73,7 @@ const DEFAULT_FIGHTERS: Fighter[] = [
       "Commanded the Indian National Army and carried the fight for independence beyond India's borders, refusing to wait for freedom to be granted.",
     accent: "#4C6B54",
     image: "/freedom/freedomSB.png",
-    desktopImage: "/freedom/freedomSB-desktop.png",
+    desktopImage: "/freedom/desktop.sb.png",
   },
   {
     name: "Sarojini Naidu",
@@ -83,7 +84,7 @@ const DEFAULT_FIGHTERS: Fighter[] = [
       "Poet and orator who became the first Indian woman to lead the Indian National Congress, using her voice to draw ordinary people into the national movement.",
     accent: "#8E4B6B",
     image: "/freedom/freedomS.png",
-    desktopImage: "/freedom/freedomSN-desktop.png",
+    desktopImage: "/freedom/sn.png",
   },
   {
     name: "Sardar Vallabhbhai Patel",
@@ -94,7 +95,7 @@ const DEFAULT_FIGHTERS: Fighter[] = [
       "Unified over five hundred princely states into a single sovereign nation, the quiet, unglamorous work that made the republic possible.",
     accent: "#3E6B8A",
     image: "/freedom/fredomV.png",
-    desktopImage: "/freedom/fredomV-desktop.png",
+    desktopImage: "/freedom/vp.png",
   },
 ];
 

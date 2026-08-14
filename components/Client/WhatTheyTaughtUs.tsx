@@ -179,6 +179,8 @@ function QuoteCard({
 }: {
   quote: (typeof quotes)[number];
 }) {
+  const accent = Number(quote.number) % 2 === 0 ? GREEN : SAFFRON;
+
   return (
     <motion.article
       whileHover={{
@@ -198,6 +200,7 @@ function QuoteCard({
         flex-col
         justify-between
         overflow-hidden
+        rounded-2xl
         border
         p-4
         sm:h-[180px]
@@ -206,12 +209,20 @@ function QuoteCard({
         lg:h-[195px]
         lg:w-[245px]
         lg:p-5
+        bg-amber-50
       "
       style={{
-        backgroundColor: CREAM,
-        borderColor: `${INK}14`,
+        // backgroundColor: "#",
+        borderColor: `${accent}26`,
+        boxShadow: `0 20px 40px -24px ${INK}40`,
       }}
     >
+      {/* Left accent bar */}
+      <div
+        className="absolute left-0 top-0 h-full w-[3px]"
+        style={{ backgroundColor: accent }}
+      />
+
       {/* Ghost number */}
 
       <span
@@ -229,7 +240,7 @@ function QuoteCard({
         "
         style={{
           fontFamily: rigata.style.fontFamily,
-          color: `${SAFFRON}14`,
+          color: `${accent}1A`,
         }}
       >
         {quote.number}
@@ -246,7 +257,7 @@ function QuoteCard({
           "
           style={{
             fontFamily: satoshiMedium.style.fontFamily,
-            color: SAFFRON,
+            color: accent,
           }}
         >
           {quote.number}
@@ -280,7 +291,7 @@ function QuoteCard({
           "
           style={{
             fontFamily: rigata.style.fontFamily,
-            color: `${INK}CC`,
+            color: `${INK}E0`,
           }}
         >
           "{quote.quote}"
@@ -315,7 +326,7 @@ function QuoteCard({
             group-hover:w-9
           "
           style={{
-            backgroundColor: `${INK}33`,
+            backgroundColor: `${accent}66`,
           }}
         />
       </div>
@@ -334,13 +345,12 @@ function QuoteCard({
           group-hover:w-full
         "
         style={{
-          backgroundColor: SAFFRON,
+          backgroundColor: accent,
         }}
       />
     </motion.article>
   );
 }
-
 /* ========================================================================= */
 /* MARQUEE                                                                   */
 /* ========================================================================= */

@@ -166,12 +166,12 @@ const devanagariNumerals = ["०१", "०२", "०३", "०४", "०५", "�
 function Menu({ menuOpen, setMenuOpen }: Open) {
   const navLinks = [
     { route: "/", title: "home" },
-    { route: "/journey", title: "journey" },
-    { route: "/people", title: "people & achievements" },
-    { route: "/freedom-fighters", title: "freedom fighters" },
-    { route: "/voice-of-india", title: "voice of india" },
-    { route: "/why-india", title: "why india" },
-    { route: "/contact", title: "contact us" },
+    { route: "/Journey", title: "journey" },
+    // { route: "/people", title: "people & achievements" },
+    { route: "/FreedomFighter", title: "freedom fighters" },
+    { route: "/Lesson", title: "Lessons" },
+    { route: "/Problems", title: "Problems" },
+    { route: "/", title: "contact us" },
   ];
 
   const socials = [
