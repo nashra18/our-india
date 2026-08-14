@@ -68,7 +68,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Nationalist Leader",
     struggle:
       "He played a major role in India's freedom movement and later helped bring hundreds of princely states into the independent Indian Union.",
-    image: "/quotes/vallabhbhai.png",
+    image: "/quotes/Vallabhbhai.png",
   },
   {
     name: "Jawaharlal Nehru",
@@ -84,7 +84,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Revolutionary",
     struggle:
       "He devoted himself to revolutionary resistance and became one of the most recognised young faces of India's struggle against British rule.",
-    image: "/quotes/chandra.png",
+    image: "/quotes/Chandra.png",
   },
   {
     name: "Sarojini Naidu",
@@ -92,7 +92,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Poet · Nationalist",
     struggle:
       "She used both her voice and political leadership to mobilise people and encourage women to become part of the national movement.",
-    image: "/quotes/sarojini.png",
+    image: "/freedom/freedomS.png.png",
   },
   {
     name: "Bal Gangadhar Tilak",
@@ -124,7 +124,7 @@ const freedomFighters: FreedomFighter[] = [
     role: "Revolutionary",
     struggle:
       "Executed at just 18, one of the youngest revolutionaries to be hanged by the British, remembered for his fearless defiance of colonial rule.",
-    image: "/freedomfighters/khudiram.png",
+    image: "/freedomfighters/Khudiram.png",
   },
   {
     name: "Udham Singh",
