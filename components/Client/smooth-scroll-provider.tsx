@@ -1,4 +1,5 @@
 "use client";
+
 import { createContext, useContext, useEffect, useState } from "react";
 import Lenis from "lenis";
 
@@ -14,29 +15,36 @@ export default function SmoothScroll({
   const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
+    // Don't interfere with native scrolling on touch devices.
+    const isTouchDevice =
+      "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0;
+
+    if (isTouchDevice) {
+      return;
+    }
+
     const lenisInstance = new Lenis({
       duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      easing: (t) => 1 - Math.pow(2, -10 * t),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
+      autoRaf: false,
     });
 
-    const frameId = requestAnimationFrame(() => {
-      setLenis(lenisInstance);
-    });
+    setLenis(lenisInstance);
 
     let rafId: number;
 
-    function raf(time: number) {
+    const raf = (time: number) => {
       lenisInstance.raf(time);
       rafId = requestAnimationFrame(raf);
-    }
+    };
 
     rafId = requestAnimationFrame(raf);
 
     return () => {
-      cancelAnimationFrame(frameId);
       cancelAnimationFrame(rafId);
       lenisInstance.destroy();
       setLenis(null);
